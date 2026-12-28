@@ -71,10 +71,21 @@ python3 -m unittest discover -s tests -v
 
 ### 仓库交付边界
 
-- `examples/tools.py` 是可运行的 SQLite 教材查询和独立用户偏好示例。
-- `examples/realtime_demo.py` 是可选择接入真实 Realtime 模型的文字输入、音频输出与工具调用测试。
-- `examples/protocol.py` 是设备二进制帧的可执行参考。
-- `examples/lx04_relay.py` 是针对 LX04 双 TLS 音频通道的单设备参考实现，使用触摸/实体键启动对话。语音唤醒、专用口令打断与完整自动复盘属于后续接入。
-- `lx04/` 提供脱敏的 LX04 原生客户端、硬件启动和镜像构建参考。与真实设备匹配的原厂内核、模块、固件、唤醒模型及账户资料需部署者自行准备。新设备须完成实机验收；不提供通用一键刷机包。
+- [`examples/tools.py`](examples/tools.py) 是可运行的 SQLite 教材查询和独立用户偏好示例。
+- [`examples/realtime_demo.py`](examples/realtime_demo.py) 是可选择接入真实 Realtime 模型的文字输入、音频输出与工具调用测试。
+- [`examples/protocol.py`](examples/protocol.py) 是设备二进制帧的可执行参考。
+- [`examples/lx04_relay.py`](examples/lx04_relay.py) 是针对 LX04 双 TLS 音频通道的单设备参考实现，使用触摸/实体键启动对话。语音唤醒、专用口令打断与完整自动复盘属于后续接入。
+- [`lx04/`](lx04/) 提供脱敏的 LX04 原生客户端、硬件启动和镜像构建参考。与真实设备匹配的原厂内核、模块、固件、唤醒模型及账户资料需部署者自行准备。新设备须完成实机验收；不提供通用一键刷机包。
 
 当前整理验证：离线单元测试，以及参考原生客户端的构建与动画验证。新设备完整刷写、真实模型凭据及数据库仍需部署者验收。
+
+## 源码在线阅读
+
+| 组件 | 源码与配置 |
+|---|---|
+| 本地配置与安装 | [`install.sh`](install.sh) · [`requirements.txt`](requirements.txt) · [`.env.example`](.env.example) · [`.gitignore`](.gitignore) · [`examples/setup_console.py`](examples/setup_console.py) · [`lx04/provision-relay.py`](lx04/provision-relay.py) |
+| 实时语音与通信 | [`examples/lx04_relay.py`](examples/lx04_relay.py) · [`examples/realtime_demo.py`](examples/realtime_demo.py) · [`examples/protocol.py`](examples/protocol.py) |
+| 工具、学习与天气 | [`examples/tools.py`](examples/tools.py) · [`examples/weather.py`](examples/weather.py) |
+| 设备镜像构建 | [`lx04/build-final.sh`](lx04/build-final.sh) · [`lx04/build-probe.sh`](lx04/build-probe.sh) · [`lx04/build-voice.sh`](lx04/build-voice.sh) · [`lx04/make-ui.py`](lx04/make-ui.py) · [`lx04/patch-kernel.py`](lx04/patch-kernel.py) |
+| 设备原生代码与驱动初始化 | [`lx04/src/audio-init`](lx04/src/audio-init) · [`lx04/src/fbprobe.c`](lx04/src/fbprobe.c) · [`lx04/src/init`](lx04/src/init) · [`lx04/src/init-boot`](lx04/src/init-boot) · [`lx04/src/init-final`](lx04/src/init-final) · [`lx04/src/standby-dashboard.h`](lx04/src/standby-dashboard.h) · [`lx04/src/udhcpc-script`](lx04/src/udhcpc-script) · [`lx04/src/voice-terminal.c`](lx04/src/voice-terminal.c) · [`lx04/src/wifi-init`](lx04/src/wifi-init) |
+| 测试 | [`tests/test_examples.py`](tests/test_examples.py) |
