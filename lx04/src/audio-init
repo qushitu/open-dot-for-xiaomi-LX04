@@ -1,0 +1,17 @@
+#!/bin/sh
+# Derive the dedicated speaker and digital-mic route from the device's vendor mixer map.
+set -eu
+tinymix set 'LINEOUT Mux' VOICE_AMP
+tinymix set 'HPOUT Mux' OPEN
+tinymix set 'AIF TX Mux' 'Digital MIC'
+tinymix set 'Left PGA Mux' OPEN
+tinymix set 'Right PGA Mux' OPEN
+tinymix set 'INT ADDA O03_O04 Switch' 1
+tinymix set 'I2S O03_O04 Switch' 0
+tinymix set 'AIN Mux' 'INT ADC'
+tinymix set 'O03 I05 Switch' 1
+tinymix set 'O04 I06 Switch' 1
+tinymix set 'O09 I03 Switch' 1
+tinymix set 'O10 I04 Switch' 1
+tinymix -- set 'Lineout_PGA_GAIN' '-8dB'
+tinymix set 'LINEOUT Ext Amp Switch' 1

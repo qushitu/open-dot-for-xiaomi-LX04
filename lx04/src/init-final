@@ -1,0 +1,57 @@
+#!/bin/sh
+# PID 1 of the independent persistent userland.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+export HOME=/root
+umask 022
+mount -t tmpfs -o mode=0755 tmpfs /run
+mkdir -p /run /tmp /dev/pts /sys/kernel/config
+mount -t devpts devpts /dev/pts
+echo /sbin/mdev >/proc/sys/kernel/hotplug
+mdev -s
+[ -e /dev/fb0 ] || mknod -m 600 /dev/fb0 c 29 0
+ifconfig lo up
+fbprobe >/run/display.log 2>&1
+# Physical USB serial recovery, independent of network or voice services.
+(
+    mount -t configfs configfs /sys/kernel/config
+    g=/sys/kernel/config/usb_gadget/lx04dev
+    mkdir -p "$g"
+    echo 0x1d6b >"$g/idVendor"
+    echo 0x0104 >"$g/idProduct"
+    mkdir -p "$g/strings/0x409"
+    echo LX04-Linux >"$g/strings/0x409/product"
+    echo Owner-development >"$g/strings/0x409/manufacturer"
+    echo LX04-LINUX >"$g/strings/0x409/serialnumber"
+    mkdir -p "$g/configs/c.1/strings/0x409" "$g/functions/acm.usb0"
+    echo Console >"$g/configs/c.1/strings/0x409/configuration"
+    ln -s "$g/functions/acm.usb0" "$g/configs/c.1/acm.usb0"
+    mdev -s
+    echo musb-hdrc >"$g/UDC"
+    while true; do
+        if [ -c /dev/ttyGS0 ]; then
+            (echo 'LX04 independent Linux ready'; exec /bin/sh) </dev/ttyGS0 >/dev/ttyGS0 2>&1
+        fi
+        sleep 1
+    done
+) >/run/usb.log 2>&1 &
+(
+    while ! wifi-init; do sleep 5; done
+    ip link set wlan0 up
+    while true; do
+        if ! wpa_cli -p /run/wpa_supplicant -i wlan0 ping 2>/dev/null | grep -q PONG; then
+            wpa_supplicant -B -i wlan0 -D nl80211 -c /etc/lx04/wifi.conf
+        fi
+        if wpa_cli -p /run/wpa_supplicant -i wlan0 status | grep -q '^wpa_state=COMPLETED'; then
+            udhcpc -i wlan0 -s /bin/udhcpc-script -f -t 5 -T 3
+        fi
+        sleep 3
+    done
+) >/run/network.log 2>&1 &
+(
+    while ! audio-init; do sleep 3; done
+    while true; do
+        lx04-voice
+        sleep 2
+    done
+) >/run/voice.log 2>&1 &
+while true; do sleep 60; done

@@ -1,0 +1,42 @@
+#!/bin/sh
+# Independent Linux bring-up, RAM only. No eMMC mount or write.
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+export HOME=/root
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t tmpfs -o mode=0755 tmpfs /dev
+mkdir -p /dev/pts /dev/graphics /run /tmp /sys/kernel/config
+mknod -m 600 /dev/console c 5 1
+mknod -m 666 /dev/null c 1 3
+mknod -m 666 /dev/zero c 1 5
+mknod -m 666 /dev/tty c 5 0
+mknod -m 666 /dev/urandom c 1 9
+mount -t devpts devpts /dev/pts
+echo /sbin/mdev >/proc/sys/kernel/hotplug
+mdev -s
+if [ ! -e /dev/fb0 ]; then mknod -m 600 /dev/fb0 c 29 0; fi
+if [ -e /sys/class/leds/lcd-backlight/brightness ]; then
+    max=$(cat /sys/class/leds/lcd-backlight/max_brightness)
+    echo $((max/3)) >/sys/class/leds/lcd-backlight/brightness
+fi
+fbprobe >/run/display.log 2>&1
+ifconfig lo up
+mount -t configfs configfs /sys/kernel/config
+g=/sys/kernel/config/usb_gadget/lx04dev
+mkdir -p "$g"
+echo 0x1d6b >"$g/idVendor"
+echo 0x0104 >"$g/idProduct"
+mkdir -p "$g/strings/0x409"
+echo LX04-Linux >"$g/strings/0x409/product"
+echo Owner-development >"$g/strings/0x409/manufacturer"
+echo LX04-LINUX-PROBE >"$g/strings/0x409/serialnumber"
+mkdir -p "$g/configs/c.1/strings/0x409" "$g/functions/acm.usb0"
+echo Console >"$g/configs/c.1/strings/0x409/configuration"
+ln -s "$g/functions/acm.usb0" "$g/configs/c.1/acm.usb0"
+mdev -s
+echo musb-hdrc >"$g/UDC"
+while [ ! -c /dev/ttyGS0 ]; do mdev -s; sleep 1; done
+while true; do
+    (echo 'LX04 independent Linux probe ready'; cat /run/display.log; exec /bin/sh) </dev/ttyGS0 >/dev/ttyGS0 2>&1
+    sleep 1
+done
