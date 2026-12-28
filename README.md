@@ -36,20 +36,22 @@ bash install.sh
 
 配置界面设置你自己的中继地址、Realtime 接口、模型、API Key、时区及可选天气坐标。密钥保存在中继电脑专用目录。首次配对生成每台设备专属认证材料。实际设备必须先按刷机手册备份、适配驱动并构建镜像。
 
-完整安装与配置（安装包内 docs/SETUP.md） · 仪表盘详解（安装包内 docs/DASHBOARD.md）
+[完整安装与配置](docs/SETUP.md) · [仪表盘详解](docs/DASHBOARD.md)
 
 ## 第一次使用
 
+[查看完整在线教程目录](docs/README.md)
+
 | 步骤 | 阅读 |
 |---|---|
-| 确认自己的 LX04 与准备刷机 | 设备选择与改造流程（安装包内 docs/DEVICES.md） |
-| 在一台普通电脑体验数据库与 AI 工具 | 快速开始（安装包内 docs/QUICKSTART.md） |
-| 搞懂语音实时性和设备通信 | 架构与通信协议（安装包内 docs/ARCHITECTURE.md） |
-| 添加本地唤醒、关闭和打断口令 | 关键词适配流程（安装包内 docs/WAKE.md） |
-| 把自己的数据库变成 Bot 的知识 | 数据库与工具接口（安装包内 docs/DATABASE.md） |
-| 让 Bot 能记住偏好和复盘成长 | 长期记忆（安装包内 docs/MEMORY.md） |
-| 让 AI 帮自己完成部署 | AI 自动化部署任务书（安装包内 docs/AI-DEPLOY.md） |
-| 上线后如何检测、维修和升级 | 运维与验收（安装包内 docs/OPERATIONS.md） |
+| 确认自己的 LX04 与准备刷机 | [设备选择与改造流程](docs/DEVICES.md) |
+| 在一台普通电脑体验数据库与 AI 工具 | [快速开始](docs/QUICKSTART.md) |
+| 搞懂语音实时性和设备通信 | [架构与通信协议](docs/ARCHITECTURE.md) |
+| 添加本地唤醒、关闭和打断口令 | [关键词适配流程](docs/WAKE.md) |
+| 把自己的数据库变成 Bot 的知识 | [数据库与工具接口](docs/DATABASE.md) |
+| 让 Bot 能记住偏好和复盘成长 | [长期记忆](docs/MEMORY.md) |
+| 让 AI 帮自己完成部署 | [AI 自动化部署任务书](docs/AI-DEPLOY.md) |
+| 上线后如何检测、维修和升级 | [运维与验收](docs/OPERATIONS.md) |
 
 ## 五分钟离线演示
 
