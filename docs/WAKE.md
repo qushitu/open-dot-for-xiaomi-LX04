@@ -19,3 +19,8 @@
 ## 验收
 
 在安静和正常家庭噪声环境分别试唤醒、连续追问、播放时普通说话、指定打断、结束口令、静置回待机、重新唤醒。区分“检测到语音”“模型已回复”“用户实际听到”三件事。
+
+## 相关源码
+
+- [`examples/lx04_relay.py`](../examples/lx04_relay.py)
+- [`lx04/src/voice-terminal.c`](../lx04/src/voice-terminal.c)

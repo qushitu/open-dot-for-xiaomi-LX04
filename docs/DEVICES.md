@@ -140,3 +140,21 @@ network={
 ## 6　以后怎样升级
 
 只改模型提示、数据库或工具时升级电脑端服务。只改动画、按键或设备通信时重新构建 lx04-voice，并通过可信物理维护口传入，核对哈希，备份原文件后再替换，确认服务自动重连。更新内核、分区、系统启动脚本需要重新进行相应整机验收。
+
+## 相关源码
+
+- [`lx04/build-final.sh`](../lx04/build-final.sh)
+- [`lx04/build-probe.sh`](../lx04/build-probe.sh)
+- [`lx04/build-voice.sh`](../lx04/build-voice.sh)
+- [`lx04/provision-relay.py`](../lx04/provision-relay.py)
+- [`lx04/src/voice-terminal.c`](../lx04/src/voice-terminal.c)
+- [`requirements.txt`](../requirements.txt)
+- [`lx04/src/init`](../lx04/src/init)
+- [`lx04/src/init-boot`](../lx04/src/init-boot)
+- [`lx04/src/init-final`](../lx04/src/init-final)
+- [`lx04/src/wifi-init`](../lx04/src/wifi-init)
+- [`lx04/src/audio-init`](../lx04/src/audio-init)
+- [`lx04/src/udhcpc-script`](../lx04/src/udhcpc-script)
+- [`lx04/src/fbprobe.c`](../lx04/src/fbprobe.c)
+- [`lx04/patch-kernel.py`](../lx04/patch-kernel.py)
+- [`lx04/make-ui.py`](../lx04/make-ui.py)

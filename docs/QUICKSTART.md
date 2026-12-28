@@ -79,3 +79,11 @@ python examples/lx04_relay.py --bind "$LX04_RELAY_HOST" --port "$LX04_RELAY_PORT
 部署语音唤醒时，由 AI 添加本地 KWS，仅在已配对的会话身份及指定输入通道上启动响应；待机 PCM 只在本机检测。打断模型时需要同时取消模型响应和清空播放队列，参照架构说明。暂停、断开网络之后复连，以及实际播放音质均需要真机验证。
 
 正式长期运行时，以专用用户和虚拟环境创建 systemd 用户服务。配置环境文件由用户安全管理，设置 Restart=on-failure，确认开机可自动启动；具体服务路径由 AI 根据本机实际目录生成。
+
+## 相关源码
+
+- [`.env.example`](../.env.example)
+- [`examples/lx04_relay.py`](../examples/lx04_relay.py)
+- [`examples/realtime_demo.py`](../examples/realtime_demo.py)
+- [`examples/tools.py`](../examples/tools.py)
+- [`requirements.txt`](../requirements.txt)

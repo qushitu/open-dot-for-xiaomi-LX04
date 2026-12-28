@@ -37,3 +37,9 @@
 ## 本仓库验证范围
 
 离线示例通过数据库用户隔离、PCM 帧及双连接按键测试；另用独立临时 TLS 证书和模拟 LX04 客户端验证证书信任、终端配对、待机、实体键关闭。脱敏 ARM 客户端使用文档示例 IP 重编译成功并生成七张 UI 字样。硬件代码基于已知 LX04 实验经验选择性整理，并需按自己的原始材料重新构建。文档会明确区分模拟测试、构建成功、接口通畅与真实设备验收。
+
+## 相关源码
+
+- [`examples/lx04_relay.py`](../examples/lx04_relay.py)
+- [`examples/setup_console.py`](../examples/setup_console.py)
+- [`tests/test_examples.py`](../tests/test_examples.py)

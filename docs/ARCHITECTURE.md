@@ -67,3 +67,7 @@ sequenceDiagram
 音频播放可以接自有本地曲库和独立扬声器适配器。查询曲目、播放、停止、状态是独立工具。使用用户合法拥有或已授权的本地媒体；普通回复和音乐结束条件需分开管理。
 
 官方参考：[Realtime 概览](https://developers.openai.com/api/docs/guides/realtime) · [事件协议](https://developers.openai.com/api/reference/resources/realtime/client-events) · [函数调用与 MCP](https://developers.openai.com/api/docs/guides/realtime-mcp)
+
+## 相关源码
+
+- [`examples/protocol.py`](../examples/protocol.py)

@@ -44,3 +44,11 @@
 - 无秘密材料的 Git 版本以及用户可直接复制的操作教程。
 
 如果某个阶段缺少硬件数据、驱动、原厂维护授权或者恢复条件，暂停会写入设备的步骤，继续可以独立验证的软件部分。不要为了达成进度跳过设备检查。
+
+## 相关源码
+
+- [`install.sh`](../install.sh)
+- [`tests/test_examples.py`](../tests/test_examples.py)
+- [`examples/lx04_relay.py`](../examples/lx04_relay.py)
+- [`examples/tools.py`](../examples/tools.py)
+- [`lx04/build-final.sh`](../lx04/build-final.sh)

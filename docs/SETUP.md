@@ -24,3 +24,11 @@
 启动服务执行 `.venv/bin/python examples/setup_console.py run`。若配置了天气，运行 `.venv/bin/python examples/setup_console.py weather` 更新缓存；可在自己的系统定时器中每 30 分钟执行一次此绝对路径命令。
 
 安装脚本负责电脑端依赖与自检。设备镜像使用本机经过验证的原厂内核及驱动构建，并遵照设备手册进行恢复验证和分区读回校验。
+
+## 相关源码
+
+- [`examples/setup_console.py`](../examples/setup_console.py)
+- [`install.sh`](../install.sh)
+- [`examples/weather.py`](../examples/weather.py)
+- [`lx04/provision-relay.py`](../lx04/provision-relay.py)
+- [`requirements.txt`](../requirements.txt)
